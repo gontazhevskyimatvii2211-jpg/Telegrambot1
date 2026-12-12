@@ -27,22 +27,29 @@ const questButton = document.getElementById("quest-button");
 const inventoryList = document.getElementById("inventory-list");
 const inventoryButton = document.getElementById("inventory-button");
 
-tg.MainButton.setText("Надіслати завдання в чат 🚀");
-tg.MainButton.show();
-function sendQuestToBot() {
-    const dataToSend = {
-    type: "quest",
-    task: currentTask
-    };
-    tg.sendData(JSON.stringify(dataToSend));
-}
-
-tg.MainButton.onClick(sendQuestToBot);
-
+let currentTask = "";
+let sendQuestButton;
 
 questButton.addEventListener("click", () => {
   const taskIndex = Math.floor(Math.random() * QUEST_TASKS.length);
-  questText.textContent = QUEST_TASKS[taskIndex];
+  currentTask = QUEST_TASKS[taskIndex];
+  questText.textContent = currentTask;
+
+  if (!sendQuestButton) {
+    sendQuestButton = document.createElement("button");
+    sendQuestButton.id = "send-quest-button";
+    sendQuestButton.type = "button";
+    sendQuestButton.textContent = "Надіслати завдання в Telegram";
+    questButton.insertAdjacentElement("afterend", sendQuestButton);
+    sendQuestButton.addEventListener("click", () => {
+      if (!tg || typeof tg.sendData !== "function") {
+        window.alert("Відкрий Mini App через Telegram, щоб надіслати завдання.");
+        return;
+      }
+
+      tg.sendData(JSON.stringify({ type: "quest", task: currentTask }));
+    });
+  }
 });
 
 inventoryButton.addEventListener("click", () => {

@@ -48,7 +48,9 @@ def handle_web_app_data(message):
     else:
         reply = "Отримано дані невідомого формату з застосунку."
 
-bot.send_message(message.chat.id, reply)
+    bot.send_message(message.chat.id, reply)
+
+
 HELP_TEXT = (
     "Я помічник з роботи в Microsoft Word. Ось що вмію:\n\n"
     "/start — познайомитися з помічником\n"
