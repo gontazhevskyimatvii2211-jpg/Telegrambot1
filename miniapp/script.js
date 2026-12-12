@@ -1,3 +1,10 @@
+const tg = window.Telegram?.WebApp || null;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
 const QUEST_TASKS = [
   "Знайди стародавній символ, захований біля найвищого дерева.",
   "Пройди стежкою до водоспаду й розгадай загадку мандрівника.",
@@ -19,6 +26,19 @@ const questText = document.getElementById("quest-text");
 const questButton = document.getElementById("quest-button");
 const inventoryList = document.getElementById("inventory-list");
 const inventoryButton = document.getElementById("inventory-button");
+
+tg.MainButton.setText("Надіслати завдання в чат 🚀");
+tg.MainButton.show();
+function sendQuestToBot() {
+    const dataToSend = {
+    type: "quest",
+    task: currentTask
+    };
+    tg.sendData(JSON.stringify(dataToSend));
+}
+
+tg.MainButton.onClick(sendQuestToBot);
+
 
 questButton.addEventListener("click", () => {
   const taskIndex = Math.floor(Math.random() * QUEST_TASKS.length);
