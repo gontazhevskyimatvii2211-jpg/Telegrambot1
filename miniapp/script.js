@@ -26,6 +26,8 @@ const questText = document.getElementById("quest-text");
 const questButton = document.getElementById("quest-button");
 const inventoryList = document.getElementById("inventory-list");
 const inventoryButton = document.getElementById("inventory-button");
+const diceResult = document.getElementById("dice-result");
+const diceButton = document.getElementById("dice-button");
 
 let currentTask = "";
 let sendQuestButton;
@@ -67,4 +69,9 @@ inventoryButton.addEventListener("click", () => {
     listItem.textContent = item;
     inventoryList.appendChild(listItem);
   });
+});
+
+diceButton.addEventListener("click", () => {
+  const roll = Math.floor(Math.random() * 6) + 1;
+  diceResult.textContent = `🎲 Кубик долі показав: ${roll}! Твоя удача зростає.`;
 });

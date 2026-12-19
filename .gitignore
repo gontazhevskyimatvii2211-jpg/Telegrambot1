@@ -1,2 +1,4 @@
 config.py
-pycache/
+__pycache__/
+user_data.json
+user_data.json.tmp
